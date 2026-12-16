@@ -1,0 +1,78 @@
+# Five classic segregation-of-duties conflicts. Stands in for the SAP GRC rule set in v1.
+# A function is met when the user passes every check of one entry; a rule is violated
+# when the user meets all its functions. Org fields are left out so a conflict counts
+# in any company code.
+
+rules:
+  - id: SOD-01
+    name: Maintain vendor master / Run payment program
+    risk: critical
+    functions:
+      - name: Maintain vendor master
+        any_of:
+          - tcode: BP
+            checks: [{object: F_LFA1_APP, fields: {ACTVT: "02"}}]
+          - tcode: FK02
+            checks: [{object: F_LFA1_APP, fields: {ACTVT: "02"}}]
+      - name: Run payment program
+        any_of:
+          - tcode: F110
+            checks: [{object: F_REGU_BUK, fields: {FBTCH: "21"}}]
+
+  - id: SOD-02
+    name: Maintain vendor master / Post vendor invoices
+    risk: high
+    functions:
+      - name: Maintain vendor master
+        any_of:
+          - tcode: BP
+            checks: [{object: F_LFA1_APP, fields: {ACTVT: "02"}}]
+          - tcode: FK02
+            checks: [{object: F_LFA1_APP, fields: {ACTVT: "02"}}]
+      - name: Post vendor invoices
+        any_of:
+          - tcode: FB60
+            checks: [{object: F_BKPF_BUK, fields: {ACTVT: "01"}}]
+          - tcode: MIRO
+            checks: [{object: M_RECH_BUK, fields: {ACTVT: "01"}}]
+
+  - id: SOD-03
+    name: Post vendor invoices / Run payment program
+    risk: high
+    functions:
+      - name: Post vendor invoices
+        any_of:
+          - tcode: FB60
+            checks: [{object: F_BKPF_BUK, fields: {ACTVT: "01"}}]
+          - tcode: MIRO
+            checks: [{object: M_RECH_BUK, fields: {ACTVT: "01"}}]
+      - name: Run payment program
+        any_of:
+          - tcode: F110
+            checks: [{object: F_REGU_BUK, fields: {FBTCH: "21"}}]
+
+  - id: SOD-04
+    name: Create purchase orders / Post goods receipts
+    risk: high
+    functions:
+      - name: Create purchase orders
+        any_of:
+          - tcode: ME21N
+            checks: [{object: M_BEST_EKO, fields: {ACTVT: "01"}}]
+      - name: Post goods receipts
+        any_of:
+          - tcode: MIGO
+            checks: [{object: M_MSEG_BWA, fields: {BWART: "101", ACTVT: "01"}}]
+
+  - id: SOD-05
+    name: Maintain users / Maintain roles
+    risk: critical
+    functions:
+      - name: Maintain users
+        any_of:
+          - tcode: SU01
+            checks: [{object: S_USER_GRP, fields: {ACTVT: "02"}}]
+      - name: Maintain roles
+        any_of:
+          - tcode: PFCG
+            checks: [{object: S_USER_AGR, fields: {ACTVT: "02"}}]

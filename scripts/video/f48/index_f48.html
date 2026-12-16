@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #0b1020; --ink: #f4f6fb; --muted: #9aa4bf; --accent: #6d5efc; --ok: #22c55e; --font: system-ui, sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--font); color: var(--ink);
+        background: radial-gradient(1200px 700px at 20% 0%, #1b2350 0%, rgba(11,16,32,0) 60%), radial-gradient(900px 600px at 100% 100%, #241a4f 0%, rgba(11,16,32,0) 55%), var(--ground); }
+      .full { position: absolute; inset: 0; }
+      .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .mark { width: 112px; height: 112px; border-radius: 28px; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px rgba(109,94,252,.45); }
+      .mark svg { width: 64px; height: 64px; }
+      .name { font-size: 92px; font-weight: 800; letter-spacing: -0.035em; margin-top: 34px; }
+      .sub { font-size: 36px; color: var(--muted); margin-top: 14px; font-weight: 500; }
+      #panel { position: absolute; left: 160px; top: 14px; width: 1600px; height: 956px; }
+      #panel-in { position: absolute; inset: 0; opacity: 0; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+      .bar { position: absolute; left: 0; right: 0; top: 0; height: 56px; background: #151b33; }
+      .lights { position: absolute; left: 22px; top: 22px; display: flex; gap: 8px; }
+      .lights i { display: block; width: 11px; height: 11px; border-radius: 50%; background: #3a4266; }
+      .chiprow { position: absolute; left: 110px; right: 18px; top: 0; height: 56px; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600; color: #d8dcf0; }
+      .chiprow .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+      .chiprow .step { margin-left: auto; padding: 2px 16px; border-radius: 999px; background: rgba(109,94,252,.3); color: #d6d1ff; font-size: 28px; }
+      #screen { position: absolute; left: 0; top: 56px; width: 1600px; height: 900px; overflow: hidden; background: #f5f6f7; }
+      #zoom { position: absolute; inset: 0; }
+      .shot { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; }
+      #old { background: #10162d; }
+      .oldrow { display: flex; align-items: center; gap: 36px; }
+      .oldcard { width: 400px; height: 270px; border-radius: 22px; background: #1a2142; border: 1px solid #2c3563; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+      .oldcard .big { font-size: 72px; }
+      .oldcard .lbl { font-size: 32px; font-weight: 700; color: #e6e8f5; }
+      .oldcard .hint { font-size: 28px; color: var(--muted); }
+      .arrow { font-size: 54px; color: #4b5585; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; opacity: 0; visibility: hidden; }
+      .cap span { font-size: 40px; font-weight: 650; color: #fff; letter-spacing: -0.01em; }
+      .facts { display: flex; gap: 22px; margin-top: 54px; }
+      .fact { padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 30px; font-weight: 600; color: #dfe3f3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="87.6" data-width="1920" data-height="1080">
+      <div id="title" class="clip full center" data-start="0" data-duration="3.6" data-track-index="0">
+        <div id="title-in" class="full center">
+          <div class="mark" id="t-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div class="name" id="t-name">Role &amp; Auth Factory</div>
+          <div class="sub" id="t-sub">A blocked SAP tile, fixed safely</div>
+        </div>
+      </div>
+
+      <div id="panel">
+        <div id="panel-in">
+          <div id="screen">
+            <div id="zoom" data-layout-allow-overflow>
+          <video id="v-s1" class="clip shot" src="assets/before.mp4" muted playsinline data-start="3.400" data-duration="6.000" data-media-start="15.770" data-track-index="1"></video>
+          <video id="v-s2" class="clip shot" src="assets/before.mp4" muted playsinline data-start="9.400" data-duration="8.395" data-media-start="28.740" data-track-index="1"></video>
+          <video id="v-s4" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="23.595" data-duration="8.940" data-media-start="5.820" data-track-index="1"></video>
+          <video id="v-s5" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="32.535" data-duration="8.960" data-media-start="14.540" data-track-index="1"></video>
+          <video id="v-s6" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="41.495" data-duration="9.660" data-media-start="23.500" data-track-index="1"></video>
+          <video id="v-s7" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="51.155" data-duration="9.015" data-media-start="33.160" data-track-index="1"></video>
+          <video id="v-s8" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="60.170" data-duration="10.530" data-media-start="41.680" data-track-index="1"></video>
+          <video id="v-s9" class="clip shot" src="assets/after.mp4" muted playsinline data-start="70.700" data-duration="10.300" data-media-start="15.910" data-track-index="1"></video>
+              <div id="old" class="clip full center" data-start="17.795" data-duration="5.8" data-track-index="2">
+                <div class="oldrow">
+                  <div class="oldcard" id="old0"><div class="big">🎫</div><div class="lbl">A ticket</div><div class="hint">in a queue</div></div>
+                  <div class="arrow" id="oldarrow1">→</div>
+                  <div class="oldcard" id="old1"><div class="big">⏳</div><div class="lbl">Days of waiting</div><div class="hint">for the right expert</div></div>
+                  <div class="arrow" id="oldarrow2">→</div>
+                  <div class="oldcard" id="old2"><div class="big">🛠️</div><div class="lbl">Roles edited by hand</div><div class="hint">in PFCG, case by case</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bar"><div class="lights"><i></i><i></i><i></i></div></div>
+        <div class="chiprow clip" id="chip-s1" data-start="3.400" data-duration="6.000" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s1-t">SAP Fiori launchpad · Anna (RAF_AP01)</span><span class="step">1 · Blocked</span></div>
+        <div class="chiprow clip" id="chip-s2" data-start="9.400" data-duration="8.395" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s2-t">SAP GUI for HTML · same user</span><span class="step">1 · Blocked</span></div>
+        <div class="chiprow clip" id="chip-s3" data-start="17.795" data-duration="5.800" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s3-t">The usual way</span><span class="step">Before</span></div>
+        <div class="chiprow clip" id="chip-s4" data-start="23.595" data-duration="8.940" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s4-t">Role &amp; Auth Factory · connected to S4H client 100</span><span class="step">2 · Ticket</span></div>
+        <div class="chiprow clip" id="chip-s5" data-start="32.535" data-duration="8.960" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s5-t">Five agent stations · real SAP reads</span><span class="step">3 · Diagnosis</span></div>
+        <div class="chiprow clip" id="chip-s6" data-start="41.495" data-duration="9.660" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s6-t">Gate 1 · the proposal a person reads</span><span class="step">4 · Proposal</span></div>
+        <div class="chiprow clip" id="chip-s7" data-start="51.155" data-duration="9.015" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s7-t">Gate 1 · a person approves</span><span class="chiptxt" id="chip-s7-t2" style="display:none">Writing the role in the DEV client</span><span class="step">5 · Approve &amp; apply</span></div>
+        <div class="chiprow clip" id="chip-s8" data-start="60.170" data-duration="10.530" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s8-t">Gate 2 · evidence: tests on the real system</span><span class="step">6 · Tested</span></div>
+        <div class="chiprow clip" id="chip-s9" data-start="70.700" data-duration="10.300" data-track-index="5"><span class="dot"></span><span class="chiptxt" id="chip-s9-t">SAP Fiori launchpad · Anna, minutes later</span><span class="step">7 · Fixed</span></div>
+        </div>
+      </div>
+
+      <div id="endcard" class="clip full center" data-start="81.0" data-duration="6.6" data-track-index="0">
+        <div class="mark" id="e-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div class="name" id="e-line">Role &amp; Auth Factory</div>
+        <div class="facts">
+          <div class="fact" id="e-f0">Real S/4HANA system</div>
+          <div class="fact" id="e-f1">Two human gates</div>
+          <div class="fact" id="e-f2">Tested on every change</div>
+        </div>
+      </div>
+
+      <div id="captions" class="clip full" data-start="0" data-duration="87.6" data-track-index="6" data-track-kind="captions">
+      <div class="cap" id="cap0"><span>This is Anna.</span></div>
+      <div class="cap" id="cap1"><span>She pays suppliers,</span></div>
+      <div class="cap" id="cap2"><span>and today one tile in SAP won&#x27;t open.</span></div>
+      <div class="cap" id="cap3"><span>SAP says it plainly:</span></div>
+      <div class="cap" id="cap4"><span>you are not authorized to use transaction F-48.</span></div>
+      <div class="cap" id="cap5"><span>Normally, that means a ticket,</span></div>
+      <div class="cap" id="cap6"><span>a long wait,</span></div>
+      <div class="cap" id="cap7"><span>and an expert editing roles by hand.</span></div>
+      <div class="cap" id="cap8"><span>Instead, Anna writes one ticket to the</span></div>
+      <div class="cap" id="cap9"><span>Role and Auth Factory,</span></div>
+      <div class="cap" id="cap10"><span>in her own words.</span></div>
+      <div class="cap" id="cap11"><span>Five agents read it,</span></div>
+      <div class="cap" id="cap12"><span>check her real roles in SAP,</span></div>
+      <div class="cap" id="cap13"><span>and look for the smallest safe fix.</span></div>
+      <div class="cap" id="cap14"><span>Their proposal: add F-48 to her accounts</span></div>
+      <div class="cap" id="cap15"><span>payable role. No conflict of duties,</span></div>
+      <div class="cap" id="cap16"><span>and tests to prove nothing else opens.</span></div>
+      <div class="cap" id="cap17"><span>Nothing changes until a person approves.</span></div>
+      <div class="cap" id="cap18"><span>Then the factory updates the role in</span></div>
+      <div class="cap" id="cap19"><span>SAP by itself,</span></div>
+      <div class="cap" id="cap20"><span>and checks the result.</span></div>
+      <div class="cap" id="cap21"><span>Four tests, four passes.</span></div>
+      <div class="cap" id="cap22"><span>The change moves to release,</span></div>
+      <div class="cap" id="cap23"><span>with a person in charge.</span></div>
+      <div class="cap" id="cap24"><span>Anna clicks the tile again. It opens.</span></div>
+      <div class="cap" id="cap25"><span>A blocked tile,</span></div>
+      <div class="cap" id="cap26"><span>fixed safely, in minutes.</span></div>
+      <div class="cap" id="cap27"><span>The Role and Auth Factory.</span></div>
+      </div>
+    </div>
+    <audio id="vo-v01" src="assets/voice/v01.wav" data-start="3.700" data-duration="4.800" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v02" src="assets/voice/v02.wav" data-start="12.580" data-duration="4.715" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v03" src="assets/voice/v03.wav" data-start="18.145" data-duration="4.864" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v04" src="assets/voice/v04.wav" data-start="24.095" data-duration="4.523" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v05" src="assets/voice/v05.wav" data-start="32.935" data-duration="5.397" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v06" src="assets/voice/v06.wav" data-start="42.695" data-duration="7.829" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v07" src="assets/voice/v07.wav" data-start="51.355" data-duration="2.624" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v08" src="assets/voice/v08.wav" data-start="55.275" data-duration="4.395" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v09" src="assets/voice/v09.wav" data-start="62.770" data-duration="4.949" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v10" src="assets/voice/v10.wav" data-start="74.020" data-duration="2.347" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v11" src="assets/voice/v11.wav" data-start="81.600" data-duration="3.989" data-track-index="3" data-volume="1"></audio>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      function cap(sel, a, b) {
+        tl.set(sel, { visibility: "visible" }, a);
+        tl.fromTo(sel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, a);
+        tl.to(sel, { opacity: 0, duration: 0.12, ease: "power2.in" }, b - 0.12);
+        tl.set(sel, { opacity: 0, visibility: "hidden" }, b);
+      }
+      tl.fromTo("#title-in", {scale: 1}, {scale: 1.04, duration: 3.40, ease: "none"}, 0);tl.to("#title-in", {opacity: 0, duration: 0.4}, 2.950);tl.fromTo("#panel-in", {opacity: 0, scale: 0.96}, {opacity: 1, scale: 1, duration: 0.6, ease: "power3.out"}, 3.200);tl.to("#panel-in", {opacity: 0, scale: 0.97, duration: 0.5, ease: "power2.in"}, 80.600);
+      cap("#cap0", 3.700, 4.604);
+      cap("#cap1", 4.604, 5.926);
+      cap("#cap2", 5.926, 8.500);
+      tl.fromTo("#chip-s1", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 3.450);
+      tl.set("#zoom", {transformOrigin: "4% 14%"}, 5.590);
+      tl.to("#zoom", {scale: 1.9, duration: 1.1, ease: "power3.inOut"}, 5.600);
+      tl.to("#zoom", {scale: 1, duration: 0.9, ease: "power3.inOut"}, 8.500);
+      cap("#cap3", 12.580, 13.987);
+      cap("#cap4", 13.987, 17.295);
+      tl.fromTo("#chip-s2", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 9.450);
+      tl.set("#zoom", {transformOrigin: "0% 100%"}, 12.670);
+      tl.to("#zoom", {scale: 2.4, duration: 1.1, ease: "power3.inOut"}, 12.680);
+      tl.to("#zoom", {scale: 1, duration: 0.9, ease: "power3.inOut"}, 16.895);
+      cap("#cap5", 18.145, 20.016);
+      cap("#cap6", 20.016, 20.764);
+      cap("#cap7", 20.764, 23.009);
+      tl.fromTo("#chip-s3", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 17.845);
+      cap("#cap8", 24.095, 26.327);
+      cap("#cap9", 26.327, 27.619);
+      cap("#cap10", 27.619, 28.618);
+      tl.fromTo("#chip-s4", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 23.645);
+      cap("#cap11", 32.935, 34.235);
+      cap("#cap12", 34.235, 36.056);
+      cap("#cap13", 36.056, 38.332);
+      tl.fromTo("#chip-s5", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 32.585);
+      tl.set("#zoom", {transformOrigin: "50% 42%"}, 32.525);
+      tl.to("#zoom", {scale: 1.32, duration: 1.1, ease: "power3.inOut"}, 32.535);
+      tl.to("#zoom", {scale: 1, duration: 0.9, ease: "power3.inOut"}, 40.595);
+      cap("#cap14", 42.695, 45.442);
+      cap("#cap15", 45.442, 47.914);
+      cap("#cap16", 47.914, 50.524);
+      tl.fromTo("#chip-s6", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 41.545);
+      tl.set("#zoom", {transformOrigin: "30% 22%"}, 41.485);
+      tl.to("#zoom", {scale: 1.55, duration: 1.1, ease: "power3.inOut"}, 41.495);
+      tl.to("#zoom", {scale: 1, duration: 0.9, ease: "power3.inOut"}, 48.595);
+      cap("#cap17", 51.355, 53.979);
+      cap("#cap18", 55.275, 57.473);
+      cap("#cap19", 57.473, 58.327);
+      cap("#cap20", 58.327, 59.670);
+      tl.fromTo("#chip-s7", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 51.205);
+      tl.set("#chip-s7-t", {display: "none"}, 54.675); tl.set("#chip-s7-t2", {display: "inline"}, 54.675);
+      cap("#cap21", 62.770, 64.333);
+      cap("#cap22", 64.333, 66.156);
+      cap("#cap23", 66.156, 67.719);
+      tl.fromTo("#chip-s8", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 60.220);
+      tl.set("#zoom", {transformOrigin: "28% 30%"}, 60.160);
+      tl.to("#zoom", {scale: 1.6, duration: 1.1, ease: "power3.inOut"}, 60.170);
+      tl.to("#zoom", {scale: 1, duration: 0.9, ease: "power3.inOut"}, 67.770);
+      cap("#cap24", 74.020, 76.367);
+      tl.fromTo("#chip-s9", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 70.750);
+      tl.set("#zoom", {transformOrigin: "4% 14%"}, 72.090);
+      tl.to("#zoom", {scale: 1.9, duration: 1.1, ease: "power3.inOut"}, 72.100);
+      tl.to("#zoom", {scale: 1, duration: 0.9, ease: "power3.inOut"}, 74.100);
+      cap("#cap25", 81.600, 82.507);
+      cap("#cap26", 82.507, 84.018);
+      cap("#cap27", 84.018, 85.589);
+      tl.fromTo("#old0", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 18.669);
+      tl.fromTo("#old1", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 19.043);
+      tl.fromTo("#old2", {opacity: 0, y: 30}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 19.455);
+      tl.fromTo("#oldarrow1, #oldarrow2", {opacity: 0}, {opacity: 1, duration: 0.4}, 19.081);
+      tl.fromTo("#e-mark", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)"}, 81.200);
+      tl.fromTo("#e-line", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.6, ease: "power3.out"}, 81.500);
+      tl.fromTo("#e-f0", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 82.600);
+      tl.fromTo("#e-f1", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 83.050);
+      tl.fromTo("#e-f2", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 83.500);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #0b1020; --ink: #f4f6fb; --muted: #9aa4bf; --accent: #6d5efc; --ok: #22c55e; --font: system-ui, sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--font); color: var(--ink);
+        background: radial-gradient(1200px 700px at 20% 0%, #1b2350 0%, rgba(11,16,32,0) 60%), radial-gradient(900px 600px at 100% 100%, #241a4f 0%, rgba(11,16,32,0) 55%), var(--ground); }
+      .full { position: absolute; inset: 0; }
+      .center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .mark { width: 112px; height: 112px; border-radius: 28px; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 60px rgba(109,94,252,.45); }
+      .mark svg { width: 64px; height: 64px; }
+      .name { font-size: 92px; font-weight: 800; letter-spacing: -0.035em; margin-top: 34px; }
+      .sub { font-size: 36px; color: var(--muted); margin-top: 14px; font-weight: 500; }
+      #panel { position: absolute; left: 160px; top: 14px; width: 1600px; height: 956px; }
+      #panel-in { position: absolute; inset: 0; opacity: 0; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); }
+      .bar { position: absolute; left: 0; right: 0; top: 0; height: 56px; background: #151b33; }
+      .lights { position: absolute; left: 22px; top: 22px; display: flex; gap: 8px; }
+      .lights i { display: block; width: 11px; height: 11px; border-radius: 50%; background: #3a4266; }
+      .chiprow { position: absolute; left: 110px; right: 18px; top: 0; height: 56px; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600; color: #d8dcf0; }
+      .chiprow .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); flex: none; }
+      .chiprow .chiptxt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .chiprow .step { margin-left: auto; padding: 2px 16px; border-radius: 999px; background: rgba(109,94,252,.3); color: #d6d1ff; font-size: 28px; white-space: nowrap; flex: none; }
+      #screen { position: absolute; left: 0; top: 56px; width: 1600px; height: 900px; overflow: hidden; background: #f5f6f7; }
+      #zoom { position: absolute; inset: 0; }
+      .shot { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; }
+      #recap { background: #10162d; color: var(--ink); padding: 40px 80px 0; }
+      #recap h2 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+      .rrow { display: flex; gap: 28px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid #222a4d; }
+      .rt { width: 84px; flex: none; font: 600 28px ui-monospace, Menlo, monospace; color: #a99fff; }
+      .rw { font-size: 30px; font-weight: 700; color: #eef0fa; }
+      .rd { font-size: 28px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #rtotal { margin-top: 16px; font-size: 32px; font-weight: 800; color: #86efac; }
+      #rnote { position: absolute; left: 80px; right: 80px; bottom: 22px; font-size: 28px; color: #8c95b5; white-space: nowrap; }
+      .cap { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; opacity: 0; visibility: hidden; }
+      .cap span { font-size: 40px; font-weight: 650; color: #fff; letter-spacing: -0.01em; }
+      .facts { display: flex; gap: 22px; margin-top: 54px; }
+      .fact { padding: 14px 26px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 30px; font-weight: 600; color: #dfe3f3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="137.409" data-width="1920" data-height="1080">
+      <div id="title" class="clip full center" data-start="0" data-duration="3.6" data-track-index="0">
+        <div id="title-in" class="full center">
+          <div class="mark" id="t-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div class="name" id="t-name">Role &amp; Auth Factory</div>
+          <div class="sub" id="t-sub">A missing SAP button, from Linear issue to released transport</div>
+        </div>
+      </div>
+
+      <div id="panel">
+        <div id="panel-in">
+          <div id="screen">
+            <div id="zoom" data-layout-allow-overflow>
+          <video id="v-s1" class="clip shot" src="assets/sap_before.mp4" muted playsinline data-start="3.400" data-duration="7.380" data-media-start="14.040" data-track-index="1"></video>
+          <video id="v-s2" class="clip shot" src="assets/sap_before.mp4" muted playsinline data-start="10.780" data-duration="6.133" data-media-start="21.420" data-playback-rate="4.0" data-track-index="1"></video>
+          <video id="v-s3" class="clip shot" src="assets/sap_before.mp4" muted playsinline data-start="16.913" data-duration="9.890" data-media-start="45.950" data-track-index="1"></video>
+          <video id="v-s4" class="clip shot" src="assets/linear.mp4" muted playsinline data-start="26.803" data-duration="11.887" data-media-start="5.810" data-playback-rate="1.6" data-track-index="1"></video>
+          <video id="v-s5" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="38.690" data-duration="8.890" data-media-start="21.710" data-track-index="1"></video>
+          <video id="v-s6" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="47.580" data-duration="18.618" data-media-start="30.600" data-playback-rate="0.75" data-track-index="1"></video>
+          <video id="v-s7" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="66.198" data-duration="11.367" data-media-start="43.930" data-playback-rate="1.793" data-track-index="1"></video>
+          <video id="v-s8" class="clip shot" src="assets/factory.mp4" muted playsinline data-start="77.565" data-duration="8.800" data-media-start="64.310" data-playback-rate="1.6" data-track-index="1"></video>
+          <video id="v-s9" class="clip shot" src="assets/linear.mp4" muted playsinline data-start="86.365" data-duration="7.930" data-media-start="83.840" data-playback-rate="2.0" data-track-index="1"></video>
+          <video id="v-s10" class="clip shot" src="assets/sap_after.mp4" muted playsinline data-start="94.295" data-duration="6.348" data-media-start="12.980" data-playback-rate="5.0" data-track-index="1"></video>
+          <video id="v-s11" class="clip shot" src="assets/sap_after.mp4" muted playsinline data-start="100.643" data-duration="9.550" data-media-start="44.720" data-track-index="1"></video>
+              <div id="recap" class="clip full" data-start="110.193" data-duration="20.416" data-track-index="2">
+                <h2>What the factory did</h2>
+                <div class="rrow" id="rr0"><div class="rt">0:00</div><div class="rb"><div class="rw">Linear issue KAM-6 arrived by signed webhook</div><div class="rd">became ticket #1000, SAP user RAF_AP01</div></div></div>
+                <div class="rrow" id="rr1"><div class="rt">0:05</div><div class="rb"><div class="rw">Diagnosis from SAP&#x27;s user trace (SUAUTHVALTRC)</div><div class="rd">F_BKPF_BUK · ACTVT 77 (park) · company code 1010 · SoD clean · reviewer agreed</div></div></div>
+                <div class="rrow" id="rr2"><div class="rt">0:27</div><div class="rb"><div class="rw">Gate 1: a person approved</div><div class="rd">checked by the server: a person, not the integration account</div></div></div>
+                <div class="rrow" id="rr3"><div class="rt">0:30</div><div class="rb"><div class="rw">Role Z_RAF_AP_CLERK changed in DEV client 100</div><div class="rd">+ F_BKPF_BUK ACTVT 77 for 1010 · profile regenerated, read back</div></div></div>
+                <div class="rrow" id="rr4"><div class="rt">0:30</div><div class="rb"><div class="rw">Tests on the real system: 4/4 passed</div><div class="rd">parking works in 1010, stays blocked in 1710, 2010, 3010</div></div></div>
+                <div class="rrow" id="rr5"><div class="rt">0:30</div><div class="rb"><div class="rw">Transport S4HK903418 created (task S4HK903419)</div><div class="rd">holds R3TR ACGR Z_RAF_AP_CLERK</div></div></div>
+                <div class="rrow" id="rr6"><div class="rt">0:49</div><div class="rb"><div class="rw">Gate 2: a person approved the release</div><div class="rd">not the requester, not the integration account</div></div></div>
+                <div class="rrow" id="rr7"><div class="rt">0:52</div><div class="rb"><div class="rw">Released by the factory · status R in SAP</div><div class="rd">Linear issue KAM-6 commented at every step and closed</div></div></div>
+                <div id="rtotal">52 seconds from issue to released transport, both approvals included</div>
+                <div id="rnote">Trial system: release recorded in SAP (status R); no export route to a test system here.</div>
+              </div>
+            </div>
+          </div>
+          <div class="bar"><div class="lights"><i></i><i></i><i></i></div></div>
+        <div class="chiprow clip" id="chip-s1" data-start="3.400" data-duration="7.380" data-track-index="5"><span class="dot"></span><span class="chiptxt">SAP Fiori launchpad · Anna (RAF_AP01)</span><span class="step">1 · The problem</span></div>
+        <div class="chiprow clip" id="chip-s2" data-start="10.780" data-duration="6.133" data-track-index="5"><span class="dot"></span><span class="chiptxt">Create Incoming Invoices · a €12,500 invoice (4× speed)</span><span class="step">1 · The problem</span></div>
+        <div class="chiprow clip" id="chip-s3" data-start="16.913" data-duration="9.890" data-track-index="5"><span class="dot"></span><span class="chiptxt">Invoice complete · Hold, Simulate… no Park</span><span class="step">1 · The problem</span></div>
+        <div class="chiprow clip" id="chip-s4" data-start="26.803" data-duration="11.887" data-track-index="5"><span class="dot"></span><span class="chiptxt">Linear · Anna&#x27;s team&#x27;s ticket tool</span><span class="step">2 · Linear issue</span></div>
+        <div class="chiprow clip" id="chip-s5" data-start="38.690" data-duration="8.890" data-track-index="5"><span class="dot"></span><span class="chiptxt">Role &amp; Auth Factory · connected to S4H client 100</span><span class="step">3 · Ticket</span></div>
+        <div class="chiprow clip" id="chip-s6" data-start="47.580" data-duration="18.618" data-track-index="5"><span class="dot"></span><span class="chiptxt">Diagnosis from SAP&#x27;s user trace · gate 1 proposal</span><span class="step">4 · Diagnosis</span></div>
+        <div class="chiprow clip" id="chip-s7" data-start="66.198" data-duration="11.367" data-track-index="5"><span class="dot"></span><span class="chiptxt">Gate 1 · a person approves · role written and tested</span><span class="step">5 · Approve &amp; apply</span></div>
+        <div class="chiprow clip" id="chip-s8" data-start="77.565" data-duration="8.800" data-track-index="5"><span class="dot"></span><span class="chiptxt">Gate 2 · release approved · factory releases the transport</span><span class="step">6 · Transport</span></div>
+        <div class="chiprow clip" id="chip-s9" data-start="86.365" data-duration="7.930" data-track-index="5"><span class="dot"></span><span class="chiptxt">Linear · every step posted on Anna&#x27;s issue</span><span class="step">7 · Linear updated</span></div>
+        <div class="chiprow clip" id="chip-s10" data-start="94.295" data-duration="6.348" data-track-index="5"><span class="dot"></span><span class="chiptxt">Anna, a minute later · same invoice (5× speed)</span><span class="step">8 · Fixed</span></div>
+        <div class="chiprow clip" id="chip-s11" data-start="100.643" data-duration="9.550" data-track-index="5"><span class="dot"></span><span class="chiptxt">The Park button is there</span><span class="step">8 · Fixed</span></div>
+        <div class="chiprow clip" id="chip-s12" data-start="110.193" data-duration="20.416" data-track-index="5"><span class="dot"></span><span class="chiptxt">What the factory did · ticket #1000, KAM-6</span><span class="step">Recap</span></div>
+        </div>
+      </div>
+
+      <div id="endcard" class="clip full center" data-start="130.609" data-duration="6.8" data-track-index="0">
+        <div class="mark" id="e-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div class="name" id="e-line">Role &amp; Auth Factory</div>
+        <div class="facts">
+          <div class="fact" id="e-f0">Real S/4HANA system</div>
+          <div class="fact" id="e-f1">Two human gates</div>
+          <div class="fact" id="e-f2">Tested and transported</div>
+        </div>
+      </div>
+
+      <div id="captions" class="clip full" data-start="0" data-duration="137.409" data-track-index="6" data-track-kind="captions">
+      <div class="cap" id="cap0"><span>This is Anna.</span></div>
+      <div class="cap" id="cap1"><span>She enters supplier invoices in SAP,</span></div>
+      <div class="cap" id="cap2"><span>with the Create Incoming Invoices tile.</span></div>
+      <div class="cap" id="cap3"><span>Invoices this large must be parked for</span></div>
+      <div class="cap" id="cap4"><span>approval. But Anna only sees Hold and</span></div>
+      <div class="cap" id="cap5"><span>Simulate. There is no Park button,</span></div>
+      <div class="cap" id="cap6"><span>and no error message either.</span></div>
+      <div class="cap" id="cap7"><span>So she does what her team always</span></div>
+      <div class="cap" id="cap8"><span>does: she opens Linear and writes an</span></div>
+      <div class="cap" id="cap9"><span>issue, in her own words.</span></div>
+      <div class="cap" id="cap10"><span>A webhook hands it straight to the</span></div>
+      <div class="cap" id="cap11"><span>Role and Auth Factory.</span></div>
+      <div class="cap" id="cap12"><span>Seconds later, it is a ticket,</span></div>
+      <div class="cap" id="cap13"><span>connected to the real SAP system.</span></div>
+      <div class="cap" id="cap14"><span>The agents read SAP&#x27;s own user trace.</span></div>
+      <div class="cap" id="cap15"><span>It names the check that failed:</span></div>
+      <div class="cap" id="cap16"><span>parking, activity 77,</span></div>
+      <div class="cap" id="cap17"><span>in company code 1010.</span></div>
+      <div class="cap" id="cap18"><span>Their proposal: let Anna&#x27;s accounts payable role</span></div>
+      <div class="cap" id="cap19"><span>park in 1010.</span></div>
+      <div class="cap" id="cap20"><span>No segregation-of-duties conflict,</span></div>
+      <div class="cap" id="cap21"><span>and tests to prove that other company</span></div>
+      <div class="cap" id="cap22"><span>codes stay blocked.</span></div>
+      <div class="cap" id="cap23"><span>Nothing changes until a person approves.</span></div>
+      <div class="cap" id="cap24"><span>Then the factory writes the role in</span></div>
+      <div class="cap" id="cap25"><span>the development system,</span></div>
+      <div class="cap" id="cap26"><span>regenerates its profile,</span></div>
+      <div class="cap" id="cap27"><span>and tests it on the real system.</span></div>
+      <div class="cap" id="cap28"><span>Four out of four pass.</span></div>
+      <div class="cap" id="cap29"><span>It puts the role on a transport</span></div>
+      <div class="cap" id="cap30"><span>request. A second person approves the release,</span></div>
+      <div class="cap" id="cap31"><span>and the factory releases it in SAP.</span></div>
+      <div class="cap" id="cap32"><span>Anna never left Linear.</span></div>
+      <div class="cap" id="cap33"><span>Every step was posted on her issue,</span></div>
+      <div class="cap" id="cap34"><span>and the factory closed it when the</span></div>
+      <div class="cap" id="cap35"><span>work was done.</span></div>
+      <div class="cap" id="cap36"><span>She enters the invoice again.</span></div>
+      <div class="cap" id="cap37"><span>The Park button is there. Document parked.</span></div>
+      <div class="cap" id="cap38"><span>Here is what the factory did.</span></div>
+      <div class="cap" id="cap39"><span>It took the issue from Linear,</span></div>
+      <div class="cap" id="cap40"><span>found the failed check in SAP&#x27;s trace,</span></div>
+      <div class="cap" id="cap41"><span>and changed one role after a person said yes.</span></div>
+      <div class="cap" id="cap42"><span>It tested the change,</span></div>
+      <div class="cap" id="cap43"><span>created the transport,</span></div>
+      <div class="cap" id="cap44"><span>and released it after a second yes.</span></div>
+      <div class="cap" id="cap45"><span>Fifty-two seconds from issue to released transport, approvals included.</span></div>
+      <div class="cap" id="cap46"><span>A missing button,</span></div>
+      <div class="cap" id="cap47"><span>fixed safely, in under a minute.</span></div>
+      <div class="cap" id="cap48"><span>The Role and Auth Factory.</span></div>
+      </div>
+    </div>
+    <audio id="vo-v01" src="assets/voice/v01.wav" data-start="3.700" data-duration="6.269" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v02" src="assets/voice/v02.wav" data-start="17.313" data-duration="8.591" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v03" src="assets/voice/v03.wav" data-start="27.603" data-duration="5.341" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v04" src="assets/voice/v04.wav" data-start="39.090" data-duration="6.873" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v05" src="assets/voice/v05.wav" data-start="47.880" data-duration="8.359" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v06" src="assets/voice/v06.wav" data-start="56.589" data-duration="9.009" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v07" src="assets/voice/v07.wav" data-start="66.398" data-duration="2.322" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v08" src="assets/voice/v08.wav" data-start="69.070" data-duration="7.895" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v09" src="assets/voice/v09.wav" data-start="78.165" data-duration="6.827" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v10" src="assets/voice/v10.wav" data-start="86.865" data-duration="6.084" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v11" src="assets/voice/v11.wav" data-start="100.843" data-duration="4.226" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v12" src="assets/voice/v12.wav" data-start="110.793" data-duration="8.824" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v13" src="assets/voice/v13.wav" data-start="119.967" data-duration="9.242" data-track-index="3" data-volume="1"></audio>
+    <audio id="vo-v14" src="assets/voice/v14.wav" data-start="131.209" data-duration="4.551" data-track-index="3" data-volume="1"></audio>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      function cap(sel, a, b) {
+        tl.set(sel, { visibility: "visible" }, a);
+        tl.fromTo(sel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, a);
+        tl.to(sel, { opacity: 0, duration: 0.12, ease: "power2.in" }, b - 0.12);
+        tl.set(sel, { opacity: 0, visibility: "hidden" }, b);
+      }
+      tl.fromTo("#title-in", {scale: 1}, {scale: 1.04, duration: 3.40, ease: "none"}, 0);tl.to("#title-in", {opacity: 0, duration: 0.4}, 2.950);tl.fromTo("#panel-in", {opacity: 0, scale: 0.96}, {opacity: 1, scale: 1, duration: 0.6, ease: "power3.out"}, 3.200);tl.to("#panel-in", {opacity: 0, scale: 0.97, duration: 0.5, ease: "power2.in"}, 130.209);
+      cap("#cap0", 3.700, 4.626);
+      cap("#cap1", 4.626, 7.191);
+      cap("#cap2", 7.191, 9.969);
+      tl.fromTo("#chip-s1", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 3.450);
+      tl.set("#zoom", {transformOrigin: "17% 27%"}, 5.490);
+      tl.to("#zoom", {scale: 1.9, duration: 1.0, ease: "power3.inOut"}, 5.500);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 8.100);
+      tl.fromTo("#chip-s2", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 10.830);
+      cap("#cap3", 17.313, 19.696);
+      cap("#cap4", 19.696, 22.016);
+      cap("#cap5", 22.016, 24.148);
+      cap("#cap6", 24.148, 25.904);
+      tl.fromTo("#chip-s3", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 16.963);
+      tl.set("#zoom", {transformOrigin: "27% 4%"}, 18.503);
+      tl.to("#zoom", {scale: 2.4, duration: 1.0, ease: "power3.inOut"}, 18.513);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 25.713);
+      cap("#cap7", 27.603, 29.461);
+      cap("#cap8", 29.461, 31.551);
+      cap("#cap9", 31.551, 32.944);
+      tl.fromTo("#chip-s4", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 26.853);
+      cap("#cap10", 39.090, 41.054);
+      cap("#cap11", 41.054, 42.324);
+      cap("#cap12", 42.324, 44.057);
+      cap("#cap13", 44.057, 45.963);
+      tl.fromTo("#chip-s5", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 38.740);
+      tl.set("#zoom", {transformOrigin: "26% 22%"}, 40.880);
+      tl.to("#zoom", {scale: 1.6, duration: 1.0, ease: "power3.inOut"}, 40.890);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 45.890);
+      cap("#cap14", 47.880, 50.692);
+      cap("#cap15", 50.692, 53.047);
+      cap("#cap16", 53.047, 54.643);
+      cap("#cap17", 54.643, 56.239);
+      cap("#cap18", 56.589, 59.453);
+      cap("#cap19", 59.453, 60.228);
+      cap("#cap20", 60.228, 62.257);
+      cap("#cap21", 62.257, 64.464);
+      cap("#cap22", 64.464, 65.598);
+      tl.fromTo("#chip-s6", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 47.630);
+      tl.set("#zoom", {transformOrigin: "33% 30%"}, 49.970);
+      tl.to("#zoom", {scale: 1.5, duration: 1.0, ease: "power3.inOut"}, 49.980);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 63.480);
+      cap("#cap23", 66.398, 68.720);
+      cap("#cap24", 69.070, 71.102);
+      cap("#cap25", 71.102, 72.437);
+      cap("#cap26", 72.437, 73.830);
+      cap("#cap27", 73.830, 75.688);
+      cap("#cap28", 75.688, 76.965);
+      tl.fromTo("#chip-s7", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 66.248);
+      tl.set("#zoom", {transformOrigin: "30% 24%"}, 72.017);
+      tl.to("#zoom", {scale: 1.5, duration: 1.0, ease: "power3.inOut"}, 72.027);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 76.715);
+      cap("#cap29", 78.165, 80.055);
+      cap("#cap30", 80.055, 82.859);
+      cap("#cap31", 82.859, 84.992);
+      tl.fromTo("#chip-s8", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 77.615);
+      tl.set("#zoom", {transformOrigin: "36% 16%"}, 84.167);
+      tl.to("#zoom", {scale: 1.5, duration: 1.0, ease: "power3.inOut"}, 84.177);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 85.515);
+      cap("#cap32", 86.865, 88.185);
+      cap("#cap33", 88.185, 90.194);
+      cap("#cap34", 90.194, 92.145);
+      cap("#cap35", 92.145, 92.949);
+      tl.fromTo("#chip-s9", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 86.415);
+      tl.fromTo("#chip-s10", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 94.345);
+      cap("#cap36", 100.843, 102.569);
+      cap("#cap37", 102.569, 105.069);
+      tl.fromTo("#chip-s11", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 100.693);
+      tl.set("#zoom", {transformOrigin: "29% 4%"}, 100.833);
+      tl.to("#zoom", {scale: 2.3, duration: 1.0, ease: "power3.inOut"}, 100.843);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 103.943);
+      tl.set("#zoom", {transformOrigin: "4% 100%"}, 105.203);
+      tl.to("#zoom", {scale: 2.3, duration: 1.0, ease: "power3.inOut"}, 105.213);
+      tl.to("#zoom", {scale: 1, duration: 0.8, ease: "power3.inOut"}, 109.213);
+      cap("#cap38", 110.793, 112.595);
+      cap("#cap39", 112.595, 114.459);
+      cap("#cap40", 114.459, 116.821);
+      cap("#cap41", 116.821, 119.617);
+      cap("#cap42", 119.967, 121.270);
+      cap("#cap43", 121.270, 122.634);
+      cap("#cap44", 122.634, 124.805);
+      cap("#cap45", 124.805, 129.209);
+      tl.fromTo("#chip-s12", {opacity: 0, y: -6}, {opacity: 1, y: 0, duration: 0.35, ease: "power2.out"}, 110.243);
+      tl.fromTo("#rr0", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 110.693);
+      tl.fromTo("#rr1", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 112.845);
+      tl.fromTo("#rr2", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 114.997);
+      tl.fromTo("#rr3", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 117.149);
+      tl.fromTo("#rr4", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 119.301);
+      tl.fromTo("#rr5", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 121.453);
+      tl.fromTo("#rr6", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 123.605);
+      tl.fromTo("#rr7", {opacity: 0, x: -24}, {opacity: 1, x: 0, duration: 0.45, ease: "power3.out"}, 125.757);
+      tl.fromTo("#rtotal", {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 124.126);
+      tl.fromTo("#rnote", {opacity: 0}, {opacity: 1, duration: 0.5}, 119.967);
+      cap("#cap46", 131.209, 132.241);
+      cap("#cap47", 132.241, 134.182);
+      cap("#cap48", 134.182, 135.760);
+      tl.fromTo("#e-mark", {opacity: 0, scale: 0.8}, {opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.6)"}, 130.809);
+      tl.fromTo("#e-line", {opacity: 0, y: 24}, {opacity: 1, y: 0, duration: 0.6, ease: "power3.out"}, 131.109);
+      tl.fromTo("#e-f0", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 132.209);
+      tl.fromTo("#e-f1", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 132.659);
+      tl.fromTo("#e-f2", {opacity: 0, y: 16}, {opacity: 1, y: 0, duration: 0.5, ease: "power3.out"}, 133.109);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

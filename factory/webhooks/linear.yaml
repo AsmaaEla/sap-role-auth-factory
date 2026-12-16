@@ -1,0 +1,11 @@
+# Linear workspace webhook on Issues. Only created issues that mention "SAP user: <ID>" or carry a label
+# containing "sap" become tickets. The Linear-Signature header is checked when a signing secret is set.
+authMode: signature
+signatureScheme: linear
+secretName: LINEAR_WEBHOOK_SECRET
+deliveryIdHeader: Linear-Delivery
+enabled: true
+x-raf:
+  scope: sandbox
+  creates: ticket
+  alsoRequires: url-token

@@ -1,0 +1,9 @@
+# Any system that can POST JSON: ServiceNow, Jira automation, Power Automate / Teams, a form, a script.
+# POST /api/hooks/<sandbox>/generic   body: {title, description, sap_user, external_id, external_url, attachments}
+authMode: token            # Authorization: Bearer <token>, or ?token=<token>, or X-RAF-Signature: sha256=<HMAC of body>
+secretName: RAF_WEBHOOK_TOKEN
+deliveryIdHeader: X-Request-Id
+enabled: true
+x-raf:
+  scope: sandbox           # the web interface generates one token per sandbox
+  creates: ticket

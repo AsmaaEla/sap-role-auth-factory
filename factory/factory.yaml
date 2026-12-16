@@ -1,0 +1,191 @@
+# Role & Auth Factory, declared with the Open Factory Spec v0.1
+# https://github.com/warpdotdev/open-factory-spec
+#
+# This file is the source of truth for the factory's shape: its stages, the rules for moving
+# between them, the two human gates, and which worker staffs each stage. The runtime in
+# src/raf reads it at startup (worker prompts and models come from workers/<name>/worker.md),
+# validates it against the spec's JSON schemas, and checks that the orchestrator implements
+# exactly this graph. The web interface draws its diagram from it.
+#
+# RAF-specific settings live under `x-raf` keys, as the spec asks for extensions.
+
+schemaVersion: "0.1"
+name: Role & Auth Factory
+description: >
+  Takes an SAP authorization ticket, diagnoses it, proposes the smallest fix, has it tested and
+  reviewed, and after a consultant approves, applies it in a development client, verifies it and
+  prepares the transport. A person releases the transport.
+
+repositories: []          # the factory changes SAP roles, not code repositories
+
+integrations:
+  - type: monday          # tickets, approvals and evidence live on a monday.com board
+
+secrets:
+  - OPENROUTER_API_KEY    # AI stations (any model through OpenRouter)
+  - RAF_SAP_PASSWORD      # technical user of the ZRAF interface (raf-mcp only)
+  - RAF_MONDAY_TOKEN
+
+workerDefaults:
+  model: "~anthropic/claude-sonnet-latest"   # OpenRouter model id; the web picker overrides it per sandbox
+  mcpServers:
+    raf-mcp:                                   # the only way into SAP; read and simulate tools for workers
+      command: raf
+      args: ["server"]
+
+x-raf:
+  modelProvider: openrouter
+  foreman: deterministic   # the foreman is a code state machine (src/raf/orchestrator/engine.py), not an LLM
+  writePath: >
+    No worker can write to SAP. apply, verify and transport run in the foreman's code through raf-mcp,
+    which re-checks the approval on the board, the deny list, segregation of duties and the target
+    client before every write.
+
+blueprint:
+  worker: foreman
+  start:
+    to: intake
+  stages:
+    intake:
+      displayName: Intake
+      worker: intake
+      prompt: { file: stages/intake.md }
+      outputs: Category (authorization, out_of_scope, excessive, unclear), SAP user, transactions, org values, injection flag.
+      to:
+        - stage: diagnose
+          when: The ticket is an authorization problem or an access request.
+        - stage: handover
+          when: The ticket is out of scope (logon, passwords, user administration, customizing) or asks for blanket access.
+      x-raf: { row: 0, col: 0, icon: "📥" }
+
+    diagnose:
+      displayName: Diagnosis
+      worker: diagnosis
+      prompt: { file: stages/diagnose.md }
+      inputs: Ticket, attachments, intake notes, and feedback from earlier rounds (reviewer, factory check, consultant, failed tests).
+      outputs: A change spec with tests, or "not an authorization problem", or a hand-over reason.
+      to:
+        - stage: test
+          when: A change is proposed.
+        - stage: close
+          when: The user already holds the authorization; no change is needed.
+          x-raf: { label: no change needed }
+        - stage: handover
+          when: SoD conflict, excessive request, no fitting role, deny list, or not enough data.
+      x-raf: { row: 0, col: 1, icon: "🔎" }
+
+    test:
+      displayName: Tester
+      worker: tester
+      prompt: { file: stages/test.md }
+      inputs: The proposed change spec.
+      outputs: Probe results (new access, blocked), findings, and blocked probes added to the spec as must_fail tests.
+      to: review
+      x-raf: { row: 0, col: 2, icon: "🧪" }
+
+    review:
+      displayName: Reviewer
+      worker: reviewer
+      prompt: { file: stages/review.md }
+      inputs: Ticket, intake, proposal, simulation, SoD result and the tester's probes.
+      outputs: approve, revise (with concerns) or escalate.
+      to:
+        - stage: explain
+          when: The reviewer approves, or it asks for a revision on the last allowed round (concerns are shown to the consultant).
+        - stage: diagnose
+          when: The reviewer asks for a revision and a round is left.
+          x-raf: { label: revise }
+        - stage: handover
+          when: The reviewer escalates, or the factory check (deny list, SoD, predicted tests) rejects the proposal twice.
+      x-raf: { row: 0, col: 3, icon: "⚖️" }
+
+    explain:
+      displayName: Explainer
+      worker: explainer
+      prompt: { file: stages/explain.md }
+      outputs: A plain-language summary posted with the proposal on the ticket.
+      gates:
+        approval:
+          prompt: >
+            Gate 1. Review the proposal on the ticket: the change, the users affected, the SoD result,
+            the tester's findings, the reviewer's verdict and the tests. Approve it, or send it back with a comment.
+          outputs: "'approved', or 'revise' with a comment."
+      to:
+        - stage: apply
+          when: The approval gate returned 'approved'.
+        - stage: diagnose
+          when: The approval gate returned 'revise'; the comment goes to the diagnosis.
+          x-raf: { label: sent back }
+      x-raf: { row: 0, col: 4, icon: "💬", gate: "approval" }
+
+    apply:
+      displayName: Apply in DEV
+      worker: foreman
+      prompt: { file: stages/apply.md }
+      outputs: Change ID with before and after images.
+      gates:
+        sap_change:
+          when: >
+            Fallback on a real SAP connection with standard functions only (no ZRAF wrappers): the factory writes
+            roles itself, but refuses up front when a write cannot be exact (derived roles, menu entries other than
+            transactions, an org level that would need two value sets or a change, a field left empty), or when
+            role changes are set to manual. Never used on the simulated SAP.
+          prompt: >
+            Make the approved change in PFCG with the steps shown on the ticket (change, generate, user comparison),
+            then confirm. The factory reads the role back and checks the change is there before testing.
+          outputs: "'done' once the change is made in SAP."
+      to:
+        - stage: verify
+          when: The change was written in the development client.
+        - stage: handover
+          when: raf-mcp refused the write (approval, deny list, SoD or destination check).
+      x-raf: { row: 1, col: 4, icon: "🛠️", executor: code }
+
+    verify:
+      displayName: Verify
+      worker: foreman
+      prompt: { file: stages/verify.md }
+      outputs: Pass or fail per must_pass / must_fail check.
+      to:
+        - stage: transport
+          when: Every test passed.
+        - stage: diagnose
+          when: A test failed for the first time; the change was rolled back.
+          x-raf: { label: tests fail }
+        - stage: handover
+          when: Tests failed twice, or the rollback could not be verified.
+      x-raf: { row: 1, col: 3, icon: "✅", executor: code }
+
+    transport:
+      displayName: Transport
+      worker: foreman
+      prompt: { file: stages/transport.md }
+      outputs: Transport request number, left unreleased (none for role assignments, which are per client).
+      gates:
+        release:
+          prompt: >
+            Gate 2. Review the evidence (before and after, test results, transport number). Release the
+            transport and import it into the quality client, then confirm. With a standard-functions connection,
+            first put the role on a transport request in PFCG and enter its number; the factory checks it holds the role.
+          outputs: "'released' (with the transport request number in manual mode)."
+      to:
+        - stage: close
+          when: The release gate returned 'released'.
+        - stage: diagnose
+          when: The person rolled the change back and sent it back with a comment.
+          x-raf: { label: rolled back }
+      x-raf: { row: 1, col: 2, icon: "🚚", executor: code, gate: "release" }
+
+    close:
+      displayName: Done
+      worker: foreman
+      prompt: Post the summary on the ticket and close it.
+      to: end
+      x-raf: { row: 1, col: 1, icon: "🏁", executor: code }
+
+    handover:
+      displayName: Hand to a person
+      worker: foreman
+      prompt: Post everything the factory found and the reason, and hand the ticket to a person.
+      to: end
+      x-raf: { row: 1, col: 0, icon: "🙋", executor: code }

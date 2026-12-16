@@ -1,0 +1,15 @@
+{
+ "role": "Z_RAF_AP_CLERK",
+ "tcodes": ["FB03", "FB60", "MIRO"],
+ "authorizations": [
+  {"object": "F_BKPF_BUK", "fields": {"ACTVT": ["01", "02", "03"], "BUKRS": ["1010"]}, "source": "pfcg"},
+  {"object": "F_BKPF_KOA", "fields": {"ACTVT": ["01", "02", "03", "77"], "KOART": ["K", "S"]}, "source": "pfcg"},
+  {"object": "F_BKPF_FKB", "fields": {"ACTVT": ["01", "02", "03", "77"], "FKBER": ["*"]}, "source": "pfcg"},
+  {"object": "F_FAGL_SEG", "fields": {"ACTVT": ["01", "02", "03", "77"], "GLRRCTY": ["0"], "SEGMENT": ["1000_C"]}, "source": "pfcg"},
+  {"object": "F_LFA1_APP", "fields": {"ACTVT": ["03"], "APPKZ": ["F"]}, "source": "pfcg"},
+  {"object": "F_LFA1_BUK", "fields": {"ACTVT": ["03"], "BUKRS": ["1010"]}, "source": "pfcg"},
+  {"object": "F_LFA1_GEN", "fields": {"ACTVT": ["03"]}, "source": "pfcg"},
+  {"object": "F_LFA1_GRP", "fields": {"ACTVT": ["03"], "KTOKK": ["SUPL"]}, "source": "pfcg"},
+  {"object": "M_RECH_BUK", "fields": {"ACTVT": ["01", "02", "03"], "BUKRS": ["1010"]}, "source": "pfcg"}
+ ]
+}

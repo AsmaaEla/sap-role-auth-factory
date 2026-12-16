@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.context/
+var/
+*.sqlite
+*.db
+.env
+.DS_Store
+.ruff_cache/
+node_modules/
+# video project: caches and large media stay local
+videos/**/.transcode-cache/
+videos/**/.waveform-cache/
+videos/**/.thumbnails/
+videos/**/.hyperframes/
+videos/**/assets/
+videos/**/renders/
+*.mp4
+*.webm
+*.wav

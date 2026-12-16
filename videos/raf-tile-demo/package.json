@@ -1,0 +1,11 @@
+{
+  "name": "raf-tile-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.41 preview",
+    "check": "npx --yes hyperframes@0.10.41 check",
+    "render": "npx --yes hyperframes@0.10.41 render",
+    "share": "npx --yes hyperframes@0.10.41 share"
+  }
+}

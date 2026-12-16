@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Role &amp; Auth Factory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234338ca'/><path d='M10 17l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">✓</div>
+      <div>
+        <div class="brand-name">Role &amp; Auth Factory</div>
+        <div class="brand-sub">SAP authorization tickets</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#/tickets" data-nav="tickets"><span class="ico">▤</span>Tickets</a>
+      <a href="#/new" data-nav="new"><span class="ico">＋</span>New ticket</a>
+      <a href="#/sap" data-nav="sap"><span class="ico">◫</span>SAP system</a>
+      <a href="#/results" data-nav="results"><span class="ico">◔</span>Results</a>
+      <a href="#/how" data-nav="how"><span class="ico">?</span>How it works</a>
+    </nav>
+    <div class="sidebar-foot">
+      <nav><a href="#/settings" data-nav="settings"><span class="ico">⚙</span>Settings</a></nav>
+      <a class="status-line" id="st-sap" href="#/settings/sap"></a>
+      <div id="st-ai"></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="loading">Loading…</div>
+  </main>
+
+  <div id="busy" class="busy hidden"><span class="spinner"></span><span id="busy-text">The factory is working…</span></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/blueprint.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

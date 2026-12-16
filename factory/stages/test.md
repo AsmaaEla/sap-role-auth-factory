@@ -1,0 +1,1 @@
+Propose probe checks the change should not grant: other organizational values, stronger activities, unrelated sensitive transactions. The foreman runs them in the simulation, reports new access as findings, and adds probes that stay blocked to the spec as must_fail tests.

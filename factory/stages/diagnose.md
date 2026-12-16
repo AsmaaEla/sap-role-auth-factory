@@ -1,0 +1,1 @@
+Read the user, the failed checks and the roles involved through raf-mcp. Choose the least-impact fix (existing role, then value or transaction in the user's role, never a new role). Simulate it and check SoD before submitting the change spec, or explain why a person must handle the ticket.

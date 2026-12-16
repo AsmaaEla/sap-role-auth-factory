@@ -1,0 +1,12 @@
+.venv
+.git
+.context
+var
+tests
+abap
+docs
+scripts
+**/__pycache__
+.pytest_cache
+.env
+videos

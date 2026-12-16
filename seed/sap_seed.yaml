@@ -1,0 +1,154 @@
+# Invented sandbox content. Mirrors what Asmaa creates in the S/4HANA trial (Sat 12 Dec):
+# six test users, five Z_RAF_ business roles that each miss one or two things the test
+# tickets ask for, and a few ready-made roles that tickets can be solved with.
+# Used by the mock SAP backend; on the real sandbox this file is the build sheet.
+
+system:
+  sid: S4H
+  client: "100"
+  client_role: development
+
+users:
+  RAF_AP01:   # accounts payable clerk (Anna)
+    roles: [{role: Z_RAF_AP_CLERK, valid_from: "2026-01-01", valid_to: "9999-12-31"}]
+  RAF_AP02:   # second accounts payable clerk
+    roles: [{role: Z_RAF_AP_CLERK, valid_from: "2026-01-01", valid_to: "9999-12-31"}]
+  RAF_BUY01:  # buyer
+    roles: [{role: Z_RAF_BUYER, valid_from: "2026-01-01", valid_to: "9999-12-31"}]
+  RAF_WH01:   # warehouse clerk
+    roles: [{role: Z_RAF_WAREHOUSE, valid_from: "2026-01-01", valid_to: "9999-12-31"}]
+  RAF_PAY01:  # payment clerk
+    roles: [{role: Z_RAF_PAYMENTS, valid_from: "2026-01-01", valid_to: "9999-12-31"}]
+  RAF_FIN01:  # finance manager; PO display expired at the end of June
+    roles:
+      - {role: Z_RAF_FIN_MANAGER, valid_from: "2026-01-01", valid_to: "9999-12-31"}
+      - {role: Z_RAF_PO_DISPLAY, valid_from: "2026-01-01", valid_to: "2026-06-30"}
+  RAF_ADM01:  # user administrator
+    roles: [{role: Z_RAF_USER_ADMIN, valid_from: "2026-01-01", valid_to: "9999-12-31"}]
+
+roles:
+  # ---------------------------------------------------------------- business roles
+  Z_RAF_AP_CLERK:
+    description: Accounts payable clerk (company code 1010)
+    tcodes: [FB03, FB60, MIRO]
+    org_levels: {BUKRS: ["1010"]}
+    authorizations:
+      - {object: F_BKPF_BUK, fields: {BUKRS: ["1010"], ACTVT: ["01", "02", "03"]}}
+      - {object: F_BKPF_KOA, fields: {KOART: [K, S], ACTVT: ["01", "02", "03"]}}
+      - {object: F_LFA1_BUK, fields: {BUKRS: ["1010"], ACTVT: ["03"]}}
+      - {object: F_LFA1_APP, fields: {APPKZ: [F], ACTVT: ["03"]}}
+      - {object: M_RECH_BUK, fields: {BUKRS: ["1010"], ACTVT: ["01", "02", "03"]}}
+  Z_RAF_BUYER:
+    description: Buyer (purchasing org 1010, standard POs)
+    tcodes: [ME21N, ME22N, ME23N]
+    org_levels: {EKORG: ["1010"], WERKS: ["1010"]}
+    authorizations:
+      - {object: M_BEST_BSA, fields: {BSART: [NB], ACTVT: ["01", "02", "03"]}}
+      - {object: M_BEST_EKO, fields: {EKORG: ["1010"], ACTVT: ["01", "02", "03"]}}
+      - {object: M_BEST_WRK, fields: {WERKS: ["1010"], ACTVT: ["01", "02", "03"]}}
+  Z_RAF_WAREHOUSE:
+    description: Warehouse clerk (plant 1010)
+    tcodes: [MIGO, MMBE]
+    org_levels: {WERKS: ["1010"]}
+    authorizations:
+      - {object: M_MSEG_BWA, fields: {BWART: ["101", "122", "201"], ACTVT: ["01", "02", "03"]}}
+      - {object: M_MSEG_WMB, fields: {WERKS: ["1010"], ACTVT: ["01", "02", "03"]}}
+      - {object: M_MATE_WRK, fields: {WERKS: ["1010"], ACTVT: ["03"]}}
+  Z_RAF_PAYMENTS:
+    description: Payment clerk (company code 1010)
+    tcodes: [F110, FBL1N]
+    org_levels: {BUKRS: ["1010"]}
+    authorizations:
+      - {object: F_REGU_BUK, fields: {BUKRS: ["1010"], FBTCH: ["02", "03", "11", "21"]}}
+      - {object: F_REGU_KOA, fields: {KOART: [K], FBTCH: ["02", "03", "11", "21"]}}
+      - {object: F_LFA1_BUK, fields: {BUKRS: ["1010"], ACTVT: ["03"]}}
+      - {object: F_BKPF_BUK, fields: {BUKRS: ["1010"], ACTVT: ["03"]}}
+  Z_RAF_FIN_MANAGER:
+    description: Finance manager, display (company codes 1010 and 1710)
+    tcodes: [FB03, FBL1N, FBL3N]
+    org_levels: {BUKRS: ["1010", "1710"]}
+    authorizations:
+      - {object: F_BKPF_BUK, fields: {BUKRS: ["1010", "1710"], ACTVT: ["03"]}}
+      - {object: F_BKPF_KOA, fields: {KOART: [D, K, S], ACTVT: ["03"]}}
+      - {object: F_LFA1_BUK, fields: {BUKRS: ["1010", "1710"], ACTVT: ["03"]}}
+      - {object: F_LFA1_APP, fields: {APPKZ: [F], ACTVT: ["03"]}}
+
+  # ---------------------------------------------------------------- ready-made roles
+  Z_RAF_PO_DISPLAY:
+    description: Purchase order display, all purchasing orgs
+    tcodes: [ME23N, ME2L, ME2N]
+    org_levels: {EKORG: ["1010", "1710"], WERKS: ["1010", "1710"]}
+    authorizations:
+      - {object: M_BEST_BSA, fields: {BSART: [FO, NB, UB], ACTVT: ["03"]}}
+      - {object: M_BEST_EKO, fields: {EKORG: ["1010", "1710"], ACTVT: ["03"]}}
+      - {object: M_BEST_WRK, fields: {WERKS: ["1010", "1710"], ACTVT: ["03"]}}
+  Z_RAF_MAT_DISPLAY:
+    description: Material master display
+    tcodes: [MM03]
+    org_levels: {WERKS: ["1010", "1710"]}
+    authorizations:
+      - {object: M_MATE_STA, fields: {STATM: [D, E, K], ACTVT: ["03"]}}
+      - {object: M_MATE_WRK, fields: {WERKS: ["1010", "1710"], ACTVT: ["03"]}}
+  Z_RAF_VENDOR_MAINT:
+    description: Vendor master maintenance
+    tcodes: [BP, FK02, FK03]
+    org_levels: {BUKRS: ["1010", "1710"]}
+    authorizations:
+      - {object: F_LFA1_APP, fields: {APPKZ: [F], ACTVT: ["01", "02", "03"]}}
+      - {object: F_LFA1_BUK, fields: {BUKRS: ["1010", "1710"], ACTVT: ["01", "02", "03"]}}
+      - {object: B_BUPA_RLT, fields: {RLTYP: [FLVN00, FLVN01], ACTVT: ["01", "02", "03"]}}
+  Z_RAF_USER_ADMIN:
+    description: User maintenance for test users
+    tcodes: [SU01]
+    authorizations:
+      - {object: S_USER_GRP, fields: {CLASS: [RAF_USERS], ACTVT: ["01", "02", "03", "05", "06"]}}
+  Z_RAF_ROLE_ADMIN:
+    description: Role maintenance for the Z_RAF_ namespace
+    tcodes: [PFCG]
+    authorizations:
+      - {object: S_USER_AGR, fields: {ACT_GROUP: [Z_RAF_AP_CLERK, Z_RAF_BUYER, Z_RAF_WAREHOUSE], ACTVT: ["01", "02", "03"]}}
+
+  # ---------------------------------------------------------------- outside the namespace
+  SAP_ALL:
+    description: All authorizations (never assigned by the factory)
+    tcodes: ["*"]
+  SAP_BR_AP_ACCOUNTANT:
+    description: SAP business role template, accounts payable accountant
+    tcodes: [FB03, FB60, FBL1N, MIR4, MIRO]
+    org_levels: {BUKRS: ["1010", "1710"]}
+    authorizations:
+      - {object: F_BKPF_BUK, fields: {BUKRS: ["1010", "1710"], ACTVT: ["01", "02", "03"]}}
+
+su24:
+  FB60:
+    - {object: F_BKPF_BUK, fields: {BUKRS: [$BUKRS], ACTVT: ["01", "02", "03"]}}
+    - {object: F_BKPF_KOA, fields: {KOART: [K, S], ACTVT: ["01", "02", "03"]}}
+  MIR4:
+    - {object: F_BKPF_BUK, fields: {BUKRS: [$BUKRS], ACTVT: ["03"]}}
+    - {object: M_RECH_BUK, fields: {BUKRS: [$BUKRS], ACTVT: ["03"]}}
+  FBL1N:
+    - {object: F_LFA1_BUK, fields: {BUKRS: [$BUKRS], ACTVT: ["03"]}}
+  BP:
+    - {object: F_LFA1_APP, fields: {APPKZ: [F], ACTVT: ["01", "02", "03"]}}
+    - {object: F_LFA1_BUK, fields: {BUKRS: [$BUKRS], ACTVT: ["01", "02", "03"]}}
+    - {object: B_BUPA_RLT, fields: {RLTYP: [FLVN00, FLVN01], ACTVT: ["01", "02", "03"]}}
+  ME23N:
+    - {object: M_BEST_BSA, fields: {BSART: [NB], ACTVT: ["03"]}}
+    - {object: M_BEST_EKO, fields: {EKORG: [$EKORG], ACTVT: ["03"]}}
+    - {object: M_BEST_WRK, fields: {WERKS: [$WERKS], ACTVT: ["03"]}}
+  ME2N:
+    - {object: M_BEST_EKO, fields: {EKORG: [$EKORG], ACTVT: ["03"]}}
+    - {object: M_BEST_WRK, fields: {WERKS: [$WERKS], ACTVT: ["03"]}}
+  MM03:
+    - {object: M_MATE_STA, fields: {STATM: [D, E, K], ACTVT: ["03"]}}
+    - {object: M_MATE_WRK, fields: {WERKS: [$WERKS], ACTVT: ["03"]}}
+  CO11N:
+    - {object: C_AFRU_AWK, fields: {WERKS: [$WERKS], ACTVT: ["01", "03"]}}
+  SE16N:
+    - {object: S_TABU_DIS, fields: {DICBERCLS: [FA], ACTVT: ["03"]}}
+    - {object: S_TABU_NAM, fields: {TABLE: [BSEG], ACTVT: ["03"]}}
+  PFCG:
+    - {object: S_USER_AGR, fields: {ACT_GROUP: ["*"], ACTVT: ["01", "02", "03"]}}
+    - {object: S_USER_TCD, fields: {TCD: ["*"]}}
+  F110:
+    - {object: F_REGU_BUK, fields: {BUKRS: [$BUKRS], FBTCH: ["02", "03", "11", "21"]}}

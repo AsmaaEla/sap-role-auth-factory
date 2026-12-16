@@ -1,0 +1,15 @@
+# One-click deploy on Render (https://render.com): New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: role-auth-factory
+    runtime: docker
+    plan: free            # sleeps after 15 min idle; "starter" keeps it awake for live demos
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: RAF_WEB_PASSWORD     # shared password for the audience; leave empty for open access
+        sync: false
+      - key: OPENROUTER_API_KEY   # optional: enables the AI agent (any model); without it the rules engine runs
+        sync: false
+      - key: RAF_WEB_SECURE_COOKIE
+        value: "1"

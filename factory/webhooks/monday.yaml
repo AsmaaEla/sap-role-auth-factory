@@ -1,0 +1,10 @@
+# monday.com board automation: "When an item is created, send a webhook".
+# monday.com cannot add headers, so the token travels in the URL; the one-time challenge is answered.
+authMode: url-token
+secretName: RAF_WEBHOOK_TOKEN
+enabled: true
+x-raf:
+  scope: sandbox
+  creates: ticket
+  events: [create_pulse]
+  sapUserColumn: text_sap_user
